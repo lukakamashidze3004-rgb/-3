@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>❤️ ჩვენი ისტორია ❤️</title>
+  <style>
+    /* შენი CSS კოდი */
+    body {
+      margin: 0;
+      font-family: "Arial", sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: 2.5em;
+    }
+
+    .subtitle {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+
+    #timer {
+      font-size: 1.3em;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 15px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 200px; /* სურათების ზომის გასწორება */
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    /* ბოლო სურათი რომ ლამაზად იჯდეს */
+    .gallery img:last-child:nth-child(odd) {
+      grid-column: 1 / span 2;
+      width: 50%;
+      justify-self: center;
+    }
+
+    .valentine-section {
+      margin-top: 50px;
+      padding: 30px 20px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 20px;
+    }
+
+    .valentine-section h2 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .buttons button {
+      font-size: 1.2em;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .buttons button:hover {
+      background: #ff1e4d;
+    }
+
+    #loveMessage {
+      margin-top: 25px;
+      font-size: 1.8em;
+      display: none;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>❤️ ჩვენ ❤️</h1>
+    <p class="subtitle">ერთად ვართ უკვე</p>
+
+    <div id="timer">
+      <span id="days">0</span> დღე  
+      <span id="hours">0</span> საათი  
+      <span id="minutes">0</span> წუთი  
+      <span id="seconds">0</span> წამი
+    </div>
+
+    <div class="gallery">
+      <img src="https://i.imgur.com/ILFFGvd.jpeg">
+      <img src="https://i.imgur.com/VeNoBCO.jpeg">
+      <img src="https://i.imgur.com/4YFGral.jpeg">
+      <img src="https://i.imgur.com/Ah80vGM.jpeg">
+      <img src="https://i.imgur.com/RfHNStN.jpeg">
+    </div>
+
+    <div class="valentine-section">
+      <h2>იქნები ჩემი ვალენტინი? 💘</h2>
+      <div class="buttons">
+        <button onclick="showLove()">კი</button>
+        <button onclick="showLove()">კი</button>
+      </div>
+      <p id="loveMessage">მიყვარხარ ძალიან ❤️</p>
+    </div>
+  </div>
+
+  <audio id="backgroundMusic" src="https://image2url.com/r2/default/audio/1770756670025-b8d07316-e60d-4185-ac7e-8d77f19d780c.mp3" loop></audio>
+
+  <script>
+    // ტაიმერის ლოგიკა
+    const startDate = new Date("2026-01-12T00:00:00");
+
+    function updateTimer() {
+      const now = new Date();
+      const diff = now - startDate;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // შეტყობინების გამოჩენა
+    function showLove() {
+      document.getElementById("loveMessage").style.display = "block";
+    }
+
+    // მუსიკის დაკვრის ლოგიკა
+    const music = document.getElementById('backgroundMusic');
+
+    function startMusic() {
+      music.play().catch(e => console.log("Music play failed:", e));
+      window.removeEventListener('click', startMusic);
+      window.removeEventListener('touchstart', startMusic);
+    }
+
+    window.addEventListener('load', () => {
+      // ბრაუზერები ბლოკავენ ავტომატურ დაკვრას, ამიტომ ველოდებით პირველ კლიკს
+      window.addEventListener('click', startMusic);
+      window.addEventListener('touchstart', startMusic);
+    });
+  </script>
+
+</body>
+</html>
